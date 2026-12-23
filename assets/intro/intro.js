@@ -35,7 +35,7 @@
   var basketWrap = $(".baskets");
   basketWrap.innerHTML = BASKETS.map(function (b) {
     return '<div class="basket"><div class="cord"></div><div class="box">' +
-      '<div class="peek"><img src="assets/intro/pups/' + b.pup + '.webp" alt=""></div>' +
+      '<div class="peek"><img class="is-' + b.pup + '" src="assets/intro/pups/' + b.pup + '.webp" alt=""></div>' +
       PomArt.basketFront(b.body, b.rim) + "</div></div>";
   }).join("");
   var baskets = $$(".basket");

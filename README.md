@@ -29,7 +29,7 @@ Then open http://localhost:8000.
 
 ## Updating the Our story page
 
-- **Pup art.** Each pup is one transparent image in `assets/intro/pups/`: `taz.webp`, `wookie.webp`, `skye.webp`, `ninja.webp` and `zivi.webp`. Replace a file with a new one of the same name and it changes everywhere on the page (the hoop, the crib mobile, the balloon basket, the hill at the end and the finale). Keep the background transparent and the pup standing, facing forward, cropped close at the feet.
+- **Pup art.** Each pup is one transparent image in `assets/intro/pups/`: `taz.webp`, `wookie.webp`, `skye.webp`, `ninja.webp` and `zivi.webp`. Replace a file with a new one of the same name and it changes everywhere on the page (the hoop, the crib mobile, the balloon basket, the hill at the end and the finale). Keep the background transparent and the pup standing, facing forward, cropped close at the feet. How tall each pup stands next to the twins is set once at the top of the pup section in `intro.css` (`.is-ninja { --s: 1.145; }` and so on).
 - **Photos** are in `assets/intro/img/`. The polaroids use `real-<name>.webp` (the real puppies). The newspapers use `news-pups.webp` and `news-twins.webp`, the TV channels use `tv-twins.webp` and the `zone-*.webp` stills, and the spinning world is `world-strip.webp`, a strip whose left and right edges join up.
 - **Words.** All the story text is in `intro.html`: the chapter cards near the top (`.cards`), the polaroid captions, and the two newspapers. The same story is also kept as plain text in `#story-text` for screen readers, so change both.
 - **Timing.** The scroll timeline is in `intro.js`. One unit of the timeline is one screen of scrolling.
