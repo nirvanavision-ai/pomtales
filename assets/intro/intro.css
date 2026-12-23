@@ -208,16 +208,17 @@ body.is-loading .chrome { opacity: 0; }
 .hoop { position: absolute; left: 50%; top: 50%; width: min(64vh, 46vw); aspect-ratio: 1; }
 .hoop svg { width: 100%; height: 100%; overflow: visible; }
 .hoop .fabric-wrap { position: absolute; inset: 0; }
-/* All five pups are drawn the same size. --cx is where each pup's head sits
-   across its picture, so the basket peeks stay centred on the face. */
+/* The pictures are all cut at one scale. The twins, Zivi and Wookie, stand
+   about an inch shorter than the other three (--s). --cx is where each pup's
+   head sits across its picture, so the basket peeks stay centred on the face. */
 .is-taz { --cx: 51%; }
-.is-wookie { --cx: 48%; }
-.is-zivi { --cx: 51%; }
+.is-wookie { --s: .935; --cx: 50%; }
+.is-zivi { --s: .935; --cx: 51%; }
 .is-ninja { --cx: 51%; }
 .is-skye { --cx: 52%; }
 .pup { position: absolute; bottom: 0; transform-origin: 50% 100%; }
 .pup img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 10px 12px rgba(60,40,30,.18)); }
-.hoop-pups .pup { height: 27vh; bottom: 8vh; }
+.hoop-pups .pup { height: calc(27vh * var(--s, 1)); bottom: 8vh; }
 .heart { position: absolute; right: 9vw; top: 5vh; width: 11vw; min-width: 90px; }
 
 /* crib mobile */
@@ -293,7 +294,7 @@ body.is-loading .chrome { opacity: 0; }
 .balloon-home { position: absolute; left: 12%; top: 4%; width: min(22vw, 34vh); transform-origin: 50% 0; }
 .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 52vh; }
 .hills svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
-.home-pups .pup { height: 26vh; bottom: 7vh; }
+.home-pups .pup { height: calc(26vh * var(--s, 1)); bottom: 7vh; }
 .spark { position: absolute; width: 7vh; transform: scale(0); }
 .flash { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 55%, #fff 30%, #fbf8f2 70%); opacity: 0; z-index: 20; }
 
@@ -354,7 +355,7 @@ body.is-loading .chrome { opacity: 0; }
   .news-stats b { font-size: 30px; }
   .news .sketch { display: none; }
   .hoop { width: 84vw; top: 40%; }
-  .hoop-pups .pup { height: 16.5vh; bottom: 24vh; }
+  .hoop-pups .pup { height: calc(16.5vh * var(--s, 1)); bottom: 24vh; }
   .heart { width: 70px; right: 6vw; top: 10vh; }
   .basket { width: 15vh; }
   .snaps { right: auto; justify-content: flex-start; padding: 0 6vw; gap: 22px; top: 46%; }
@@ -373,7 +374,7 @@ body.is-loading .chrome { opacity: 0; }
   .meter-tabs button { font-size: 14px; }
   .balloon-home { width: 36vw; left: 8%; }
   .hills { height: 60vh; }
-  .home-pups .pup { height: 14.5vh; bottom: 24vh; }
+  .home-pups .pup { height: calc(14.5vh * var(--s, 1)); bottom: 24vh; }
   .home-pups .pup:nth-child(1) { left: 1% !important; }
   .home-pups .pup:nth-child(2) { left: 20% !important; }
   .home-pups .pup:nth-child(3) { left: 39% !important; }
