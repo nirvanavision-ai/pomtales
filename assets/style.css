@@ -392,25 +392,6 @@ a.dock-item { color: inherit; text-decoration: none; }
 .notfound h1 { font-size: clamp(3rem, 10vw, 8rem); letter-spacing: -.05em; margin: 0; }
 .notfound a { display: inline-block; margin-top: 1.5rem; padding: .7rem 1.2rem; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; }
 
-/* ---------- Small screens ---------- */
-@media (max-width: 768px) {
-  .dock-item { padding: 0 .6rem; font-size: .72rem; gap: .3rem; }
-  .dock.is-live .dock-label, .dock.is-expand .dock-label { display: none; }
-  .guide-stage { grid-template-columns: 1fr; align-content: center; gap: 1rem; top: calc(var(--inset-y) + 3rem); bottom: calc(var(--inset-y) + 10rem); right: var(--inset-x); }
-  .guide-num { justify-self: start; font-size: clamp(5rem, 30vw, 9rem); }
-  .guide-note { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .guide-steps { right: .6rem; top: auto; bottom: calc(var(--inset-y) + 11.5rem); transform: none; flex-direction: row; }
-  .ruler { bottom: calc(var(--inset-y) + 4.4rem); }
-  .rname { display: none; }
-  .shelf-item { width: 76vw; }
-  .shelf-track { padding-left: 12vw; }
-  .more-wrap { grid-template-columns: 1fr; top: 4.5rem; transform: translateX(-50%); max-height: calc(100% - 10rem); }
-  .meta { grid-template-columns: 1fr 1fr; }
-  .cards, .cards.three { grid-template-columns: 1fr; }
-  .foot-links { grid-template-columns: 1fr; }
-  .foot-bar { flex-direction: column; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

@@ -6,13 +6,13 @@
 */
 (function () {
   "use strict";
+  if (window.POM_PHONE) return; // phones get intro-phone.js instead
   document.documentElement.classList.add("js");
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W = function () { return window.innerWidth; };
   var H = function () { return window.innerHeight; };
-  var phone = function () { return W() <= 640; };
 
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
   ScrollTrigger.config({ ignoreMobileResize: true });
@@ -35,7 +35,7 @@
   var basketWrap = $(".baskets");
   basketWrap.innerHTML = BASKETS.map(function (b) {
     return '<div class="basket"><div class="cord"></div><div class="box">' +
-      '<div class="peek"><img src="assets/intro/pups/' + b.pup + '.webp" alt=""></div>' +
+      '<div class="peek"><img class="is-' + b.pup + '" src="assets/intro/pups/' + b.pup + '.webp" alt=""></div>' +
       PomArt.basketFront(b.body, b.rim) + "</div></div>";
   }).join("");
   var baskets = $$(".basket");
@@ -131,7 +131,7 @@
     });
   }
   function sizeMobile() {
-    mob.R = Math.min(W() * (phone() ? 0.34 : 0.27), H() * 0.42);
+    mob.R = Math.min(W() * 0.27, H() * 0.42);
     ringSvg.style.width = mob.R * 2 + "px";
     ringSvg.style.height = mob.R * 0.4 + "px";
     placeBaskets();
@@ -209,8 +209,6 @@
     var rot = [-4, 3, -2, 4, -3][i];
     tl.fromTo(s, { y: function () { return H() * 0.95; }, rotation: rot * 2 }, { y: 0, rotation: rot, duration: 0.55, ease: "power3.out" }, 3.85 + i * 0.07);
   });
-  // on phones the row of polaroids pans sideways
-  tl.fromTo(snaps, { x: 0 }, { x: function () { return phone() ? -(snaps.scrollWidth - W()) : 0; }, duration: 0.75, ease: "power1.inOut" }, 4.3);
 
   // 05 into the Pomverse: the knitted balloon rises through the frame
   tl.set(".s-balloon", { autoAlpha: 1 }, 4.9);
@@ -276,7 +274,7 @@
 
   // 06 home at last: the balloon lands on Cuddle Hill, the pups bound in
   tl.fromTo(homeBalloon, { x: function () { return -W() * 0.08; }, y: function () { return -H() * 0.85; }, rotation: -10 },
-    { x: 0, y: function () { return W() > 640 ? H() * 0.7 - (homeBalloon.offsetTop + homeBalloon.offsetHeight) : H() * 0.08; }, rotation: 4, duration: 1.3, ease: "power1.out" }, 14.15);
+    { x: 0, y: function () { return H() * 0.7 - (homeBalloon.offsetTop + homeBalloon.offsetHeight); }, rotation: 4, duration: 1.3, ease: "power1.out" }, 14.15);
   tl.to(homeBalloon, { rotation: 0, duration: 0.3, ease: "sine.inOut" }, 15.45);
   tl.fromTo(hills, { yPercent: 100 }, { yPercent: 0, duration: 0.7, ease: "power2.out" }, 14.75);
   card2(tl, "home", 14.3, 15.85);

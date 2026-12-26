@@ -29,7 +29,6 @@
   color-scheme: light;
 }
 @media (max-width: 1024px) { :root { --px: calc(100vw / 1024); --body: calc(var(--px) * 17); } }
-@media (max-width: 640px)  { :root { --px: calc(100vw / 390);  --body: calc(var(--px) * 14); --gap: calc(var(--px) * 14); } }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -208,9 +207,18 @@ body.is-loading .chrome { opacity: 0; }
 .hoop { position: absolute; left: 50%; top: 50%; width: min(64vh, 46vw); aspect-ratio: 1; }
 .hoop svg { width: 100%; height: 100%; overflow: visible; }
 .hoop .fabric-wrap { position: absolute; inset: 0; }
+/* The pictures are all cut from one lineup at one scale, with the same space
+   above and below, so the twins (Zivi and Wookie) already stand about an inch
+   shorter than the other three. --cx is where each pup's head sits across its
+   picture, so the basket peeks stay centred on the face. */
+.is-taz { --cx: 51%; }
+.is-wookie { --cx: 50%; }
+.is-zivi { --cx: 50%; }
+.is-ninja { --cx: 51%; }
+.is-skye { --cx: 52%; }
 .pup { position: absolute; bottom: 0; transform-origin: 50% 100%; }
 .pup img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 10px 12px rgba(60,40,30,.18)); }
-.hoop-pups .pup { height: 28vh; bottom: 8vh; }
+.hoop-pups .pup { height: 27vh; bottom: 8vh; }
 .heart { position: absolute; right: 9vw; top: 5vh; width: 11vw; min-width: 90px; }
 
 /* crib mobile */
@@ -223,7 +231,7 @@ body.is-loading .chrome { opacity: 0; }
 .basket .cord { position: absolute; left: 50%; top: 0; width: 2px; margin-left: -1px; height: 15vh; background: repeating-linear-gradient(180deg, #b58fa6 0 5px, #e7c6d3 5px 8px); }
 .basket .box { position: absolute; left: 0; top: 13vh; width: 100%; aspect-ratio: 200 / 170; }
 .basket .peek { position: absolute; left: 6%; right: 6%; bottom: 56%; height: 120%; overflow: hidden; }
-.basket .peek img { position: absolute; left: 50%; top: 4%; height: 145%; width: auto; max-width: none; transform: translateX(-50%); }
+.basket .peek img { position: absolute; left: 50%; top: 4%; height: 145%; width: auto; max-width: none; transform: translateX(calc(var(--cx, 50%) * -1)); }
 .basket .front { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 
 /* polaroids */
@@ -286,7 +294,7 @@ body.is-loading .chrome { opacity: 0; }
 .balloon-home { position: absolute; left: 12%; top: 4%; width: min(22vw, 34vh); transform-origin: 50% 0; }
 .hills { position: absolute; left: 0; right: 0; bottom: 0; height: 52vh; }
 .hills svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
-.home-pups .pup { height: 27vh; bottom: 7vh; }
+.home-pups .pup { height: 26vh; bottom: 7vh; }
 .spark { position: absolute; width: 7vh; transform: scale(0); }
 .flash { position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 55%, #fff 30%, #fbf8f2 70%); opacity: 0; z-index: 20; }
 
@@ -315,77 +323,18 @@ body.is-loading .chrome { opacity: 0; }
 .cta a:first-child { background: var(--ink); color: var(--paper); }
 .cta a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .peekers { position: relative; height: calc(var(--px) * 40); }
-.peeker { position: absolute; bottom: calc(var(--px) * -40); width: calc(var(--px) * 210); }
+.peeker { position: absolute; bottom: calc(var(--px) * -40); height: calc(var(--px) * 360); width: auto; }
 .peeker.l { left: calc(var(--px) * 40); }
 .peeker.r { right: calc(var(--px) * 60); }
 .foot { text-align: center; color: var(--ink-3); font-size: calc(var(--px) * 12); margin-top: calc(var(--px) * 60); }
 
-/* ---------- tablet / phone ---------- */
+/* ---------- tablet (phones use intro-phone.css) ---------- */
 @media (max-width: 1024px) {
   .toc, .trail { display: none; }
   .news { width: calc(var(--px) * 900); margin-left: calc(var(--px) * -450); }
   .snaps { gap: calc(var(--px) * 24); }
   .snap { width: calc(var(--px) * 162); }
 }
-@media (max-width: 640px) {
-  .postmark { width: 92px; height: 92px; left: -10px; top: -12px; }
-  .stamp { width: 58px; right: 8px; top: 6px; }
-  .yarn { width: 46px; height: 46px; margin-left: -23px; top: 12px; }
-  .cards { left: 12px; right: 12px; bottom: 12px; width: auto; }
-  .card h2 { font-size: 26px; }
-  .card p { font-size: 14.5px; }
-  .card .chap { font-size: 9px; }
-  .card .big { font-size: 38px; }
-  .news { width: calc(100vw - 24px); margin-left: calc(-50vw + 12px); top: 78px; padding: 18px 16px 120px; }
-  .news-top { font-size: 11px; }
-  .news h1, .news .h1 { font-size: 10vw; margin: 12px 0 22px; }
-  .news-cols { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .news-cols .photo { grid-column: 1 / -1; grid-row: 1; height: 46vw; }
-  .news-cols p { font-size: 12.5px; }
-  .news-stats { margin-left: 0; margin-top: 16px; padding: 10px 0; }
-  .news-stats div { padding: 0 8px; font-size: 10px; gap: 6px; }
-  .news-stats b { font-size: 30px; }
-  .news .sketch { display: none; }
-  .hoop { width: 84vw; top: 40%; }
-  .hoop-pups .pup { height: 17vh; bottom: 24vh; }
-  .heart { width: 70px; right: 6vw; top: 10vh; }
-  .basket { width: 15vh; }
-  .snaps { right: auto; justify-content: flex-start; padding: 0 6vw; gap: 22px; top: 46%; }
-  .snap { width: 62vw; }
-  .snap h3 { font-size: 26px; }
-  .snap h3 small { font-size: 10px; }
-  .snap p { font-size: 14px; }
-  .snap .clip { width: 18px; top: -26px; }
-  .balloon-big { width: 118vw; }
-  .planet { width: 150vw; left: 50%; top: 58%; }
-  .balloon-small { left: 30%; top: 12%; width: 30vw; }
-  .tvbox { width: 94vw; top: 40%; }
-  .meter { left: 12px; right: 12px; top: calc(40% + 46vw); bottom: auto; width: auto; transform: none; font-size: 12px; }
-  .meter-row { padding: 4px 6px; }
-  .meter-row b { width: 52px; height: 24px; }
-  .meter-tabs button { font-size: 14px; }
-  .balloon-home { width: 36vw; left: 8%; }
-  .hills { height: 60vh; }
-  .home-pups .pup { height: 15vh; bottom: 24vh; }
-  .home-pups .pup:nth-child(1) { left: 1% !important; }
-  .home-pups .pup:nth-child(2) { left: 20% !important; }
-  .home-pups .pup:nth-child(3) { left: 39% !important; }
-  .home-pups .pup:nth-child(4) { left: 58% !important; }
-  .home-pups .pup:nth-child(5) { left: 76% !important; }
-  .finale .news { margin-top: 70px; }
-  .finale .news .h1 { font-size: 8.4vw; }
-  .finale .news-grid { grid-template-columns: 1fr; gap: 14px; }
-  .finale .news-grid .photo { height: 64vw; order: -1; }
-  .finale .news-grid p, .finale .two p { font-size: 14px; }
-  .finale .two { grid-template-columns: 1fr; gap: 12px; }
-  .finale h3 { font-size: 26px; margin: 34px 0 16px; }
-  .finale .sketch { display: none; }
-  .credits div { font-size: 14px; }
-  .cta a { font-size: 15px; padding: 11px 18px; }
-  .peeker { width: 120px; }
-  .peeker.l { left: 4px; } .peeker.r { right: 4px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .badge, .bob, .stars .st { animation: none; }
 }

@@ -14,6 +14,9 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/intro/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/intro/intro.css">
+  <link rel="stylesheet" href="assets/phone.css">
+  <link rel="stylesheet" href="assets/intro/intro-phone.css">
+  <script src="assets/phone-check.js"></script>
   <script>history.scrollRestoration = "manual";</script>
 </head>
 <body class="is-loading">
@@ -213,11 +216,11 @@
               <div class="balloon-home" data-art="balloon"></div>
               <div class="hills" data-art="hills"></div>
               <div class="home-pups">
-                <div class="pup" style="left:30%"><img src="assets/intro/pups/zivi.webp" alt=""></div>
-                <div class="pup" style="left:40%"><img src="assets/intro/pups/ninja.webp" alt=""></div>
-                <div class="pup" style="left:50%"><img src="assets/intro/pups/taz.webp" alt=""></div>
-                <div class="pup" style="left:59%"><img src="assets/intro/pups/skye.webp" alt=""></div>
-                <div class="pup" style="left:68%"><img src="assets/intro/pups/wookie.webp" alt=""></div>
+                <div class="pup is-zivi" style="left:30%"><img src="assets/intro/pups/zivi.webp" alt=""></div>
+                <div class="pup is-ninja" style="left:40%"><img src="assets/intro/pups/ninja.webp" alt=""></div>
+                <div class="pup is-taz" style="left:50%"><img src="assets/intro/pups/taz.webp" alt=""></div>
+                <div class="pup is-skye" style="left:59%"><img src="assets/intro/pups/skye.webp" alt=""></div>
+                <div class="pup is-wookie" style="left:68%"><img src="assets/intro/pups/wookie.webp" alt=""></div>
               </div>
               <svg class="spark" style="left:36%;top:38%" viewBox="0 0 100 100"><use href="#feltStar"/></svg>
               <svg class="spark" style="left:54%;top:30%" viewBox="0 0 100 100"><use href="#feltStar"/></svg>
@@ -277,11 +280,11 @@
               <div class="hoop" data-art="hoop"></div>
               <svg class="heart" viewBox="0 0 120 110" aria-hidden="true" style="color:#ef8fa8"><use href="#feltHeart"/></svg>
               <div class="hoop-pups">
-                <div class="pup" style="left:13%"><img src="assets/intro/pups/taz.webp" alt=""></div>
-                <div class="pup" style="left:27%"><img src="assets/intro/pups/skye.webp" alt=""></div>
-                <div class="pup" style="left:41%"><img src="assets/intro/pups/wookie.webp" alt=""></div>
-                <div class="pup" style="left:55%"><img src="assets/intro/pups/zivi.webp" alt=""></div>
-                <div class="pup" style="left:68%"><img src="assets/intro/pups/ninja.webp" alt=""></div>
+                <div class="pup is-taz" style="left:13%"><img src="assets/intro/pups/taz.webp" alt=""></div>
+                <div class="pup is-skye" style="left:27%"><img src="assets/intro/pups/skye.webp" alt=""></div>
+                <div class="pup is-wookie" style="left:41%"><img src="assets/intro/pups/wookie.webp" alt=""></div>
+                <div class="pup is-zivi" style="left:55%"><img src="assets/intro/pups/zivi.webp" alt=""></div>
+                <div class="pup is-ninja" style="left:68%"><img src="assets/intro/pups/ninja.webp" alt=""></div>
               </div>
             </div>
 
@@ -323,8 +326,8 @@
             </div>
           </article>
           <div class="peekers" aria-hidden="true">
-            <img class="peeker l" src="assets/intro/pups/wookie.webp" alt="" loading="lazy">
-            <img class="peeker r" src="assets/intro/pups/zivi.webp" alt="" loading="lazy">
+            <img class="peeker l is-wookie" src="assets/intro/pups/wookie.webp" alt="" loading="lazy">
+            <img class="peeker r is-zivi" src="assets/intro/pups/zivi.webp" alt="" loading="lazy">
           </div>
           <p class="foot">© 2026 Pom Tales. Gentle puppy stories for big little feelings.</p>
         </section>
@@ -336,6 +339,8 @@
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
   <script src="assets/vendor/ScrollSmoother.min.js"></script>
   <script src="assets/intro/art.js"></script>
+  <script src="assets/phone.js"></script>
+  <script src="assets/intro/intro-phone.js"></script>
   <script src="assets/intro/intro.js"></script>
 </body>
 </html>
