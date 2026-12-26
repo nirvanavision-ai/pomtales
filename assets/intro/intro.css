@@ -29,7 +29,6 @@
   color-scheme: light;
 }
 @media (max-width: 1024px) { :root { --px: calc(100vw / 1024); --body: calc(var(--px) * 17); } }
-@media (max-width: 640px)  { :root { --px: calc(100vw / 390);  --body: calc(var(--px) * 14); --gap: calc(var(--px) * 14); } }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -329,72 +328,13 @@ body.is-loading .chrome { opacity: 0; }
 .peeker.r { right: calc(var(--px) * 60); }
 .foot { text-align: center; color: var(--ink-3); font-size: calc(var(--px) * 12); margin-top: calc(var(--px) * 60); }
 
-/* ---------- tablet / phone ---------- */
+/* ---------- tablet (phones use intro-phone.css) ---------- */
 @media (max-width: 1024px) {
   .toc, .trail { display: none; }
   .news { width: calc(var(--px) * 900); margin-left: calc(var(--px) * -450); }
   .snaps { gap: calc(var(--px) * 24); }
   .snap { width: calc(var(--px) * 162); }
 }
-@media (max-width: 640px) {
-  .postmark { width: 92px; height: 92px; left: -10px; top: -12px; }
-  .stamp { width: 58px; right: 8px; top: 6px; }
-  .yarn { width: 46px; height: 46px; margin-left: -23px; top: 12px; }
-  .cards { left: 12px; right: 12px; bottom: 12px; width: auto; }
-  .card h2 { font-size: 26px; }
-  .card p { font-size: 14.5px; }
-  .card .chap { font-size: 9px; }
-  .card .big { font-size: 38px; }
-  .news { width: calc(100vw - 24px); margin-left: calc(-50vw + 12px); top: 78px; padding: 18px 16px 120px; }
-  .news-top { font-size: 11px; }
-  .news h1, .news .h1 { font-size: 10vw; margin: 12px 0 22px; }
-  .news-cols { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .news-cols .photo { grid-column: 1 / -1; grid-row: 1; height: 46vw; }
-  .news-cols p { font-size: 12.5px; }
-  .news-stats { margin-left: 0; margin-top: 16px; padding: 10px 0; }
-  .news-stats div { padding: 0 8px; font-size: 10px; gap: 6px; }
-  .news-stats b { font-size: 30px; }
-  .news .sketch { display: none; }
-  .hoop { width: 84vw; top: 40%; }
-  .hoop-pups .pup { height: 16.5vh; bottom: 24vh; }
-  .heart { width: 70px; right: 6vw; top: 10vh; }
-  .basket { width: 15vh; }
-  .snaps { right: auto; justify-content: flex-start; padding: 0 6vw; gap: 22px; top: 46%; }
-  .snap { width: 62vw; }
-  .snap h3 { font-size: 26px; }
-  .snap h3 small { font-size: 10px; }
-  .snap p { font-size: 14px; }
-  .snap .clip { width: 18px; top: -26px; }
-  .balloon-big { width: 118vw; }
-  .planet { width: 150vw; left: 50%; top: 58%; }
-  .balloon-small { left: 30%; top: 12%; width: 30vw; }
-  .tvbox { width: 94vw; top: 40%; }
-  .meter { left: 12px; right: 12px; top: calc(40% + 46vw); bottom: auto; width: auto; transform: none; font-size: 12px; }
-  .meter-row { padding: 4px 6px; }
-  .meter-row b { width: 52px; height: 24px; }
-  .meter-tabs button { font-size: 14px; }
-  .balloon-home { width: 36vw; left: 8%; }
-  .hills { height: 60vh; }
-  .home-pups .pup { height: 14.5vh; bottom: 24vh; }
-  .home-pups .pup:nth-child(1) { left: 1% !important; }
-  .home-pups .pup:nth-child(2) { left: 20% !important; }
-  .home-pups .pup:nth-child(3) { left: 39% !important; }
-  .home-pups .pup:nth-child(4) { left: 58% !important; }
-  .home-pups .pup:nth-child(5) { left: 76% !important; }
-  .finale .news { margin-top: 70px; }
-  .finale .news .h1 { font-size: 8.4vw; }
-  .finale .news-grid { grid-template-columns: 1fr; gap: 14px; }
-  .finale .news-grid .photo { height: 64vw; order: -1; }
-  .finale .news-grid p, .finale .two p { font-size: 14px; }
-  .finale .two { grid-template-columns: 1fr; gap: 12px; }
-  .finale h3 { font-size: 26px; margin: 34px 0 16px; }
-  .finale .sketch { display: none; }
-  .credits div { font-size: 14px; }
-  .cta a { font-size: 15px; padding: 11px 18px; }
-  .peeker { height: 200px; width: auto; }
-  .peeker.l { left: 4px; } .peeker.r { right: 4px; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .badge, .bob, .stars .st { animation: none; }
 }

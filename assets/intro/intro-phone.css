@@ -1,0 +1,156 @@
+/* Our story on phones: a picture book. Built by intro-phone.js. Shared look and menu: ../phone.css */
+
+.phone .ps { overflow: hidden; }
+.ps svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ps-words { padding: 1.5rem var(--gutter) 2.75rem; }
+.ps .ps-words p { font-size: 1.125rem; }
+.ps-part, .ps-meet { position: relative; }
+.ps-art { position: relative; }
+
+/* ---------- the two front pages ---------- */
+.phone .news {
+  position: relative; left: auto; top: auto; width: auto; margin: 0; padding: 1.25rem var(--gutter) 2.5rem;
+  background: none; box-shadow: none;
+}
+.phone .news::before { content: none; }
+.phone .news-top { flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding-bottom: .6rem; font-size: .9375rem; }
+.phone .news-top span:nth-child(2) { display: none; }
+.phone .news .h1 { margin: 1.1rem 0; font-size: min(3.1rem, 13.2vw); line-height: .98; font-weight: 400; text-align: center; text-transform: none; overflow-wrap: normal; }
+.phone .news .photo { height: auto; background: none; }
+.phone .news .photo img { width: 100%; height: auto; aspect-ratio: 1.2; object-fit: cover; }
+.phone .news .photo.wide img { aspect-ratio: 16 / 9; }
+.phone .news .photo::after { opacity: .2; }
+.phone .news-cols, .phone .news-grid, .phone .two { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; }
+.phone .news-cols .photo, .phone .news-grid .photo { order: -1; }
+.phone .news-cols p, .phone .news-grid p, .phone .two p { margin: 0; font-size: 1.125rem; line-height: 1.5; text-align: left; hyphens: manual; }
+.phone .news-stats { display: flex; margin: 1.5rem 0 0; padding: .9rem 0; }
+.phone .news-stats div { flex: 1 1 0; min-width: 0; display: block; padding: 0 .35rem; font-size: .9375rem; text-align: center; text-transform: none; }
+.phone .news-stats b { display: block; font-size: 2.5rem; }
+
+/* ---------- five pups in a row (rescued, and home at last) ---------- */
+.ps-five { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; align-items: flex-end; }
+.p-main .ps-five img { flex: none; height: 38vw; width: auto; max-width: none; margin: 0 -.6vw; filter: drop-shadow(0 .4rem .4rem rgba(60, 40, 30, .2)); }
+
+.ps-rescued .ps-art { padding: 14vw 9vw 15vw; }
+.ps-growing { background: linear-gradient(transparent, var(--pink)); }
+
+/* ---------- growing up: baskets hanging from a cloud ---------- */
+.ps-growing .ps-art { padding: 0 4vw 0; }
+.ps-cloud { position: relative; z-index: 2; width: 84vw; margin: 0 auto -14vw; }
+.ps-baskets { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 3vw; }
+.ps-basket { position: relative; flex: none; width: 27vw; padding-top: 33vw; transform-origin: 50% 0; }
+.ps-basket:nth-child(n + 4) { margin-top: -5vw; }
+/* the cord it hangs from */
+.ps-basket::before { content: ""; position: absolute; left: 50%; top: -6vw; height: 24vw; border-left: 2px dashed #b58fa6; }
+.ps-basket:nth-child(n + 4)::before { top: -34vw; height: 52vw; }
+.ps-peek { position: absolute; left: 4%; right: 4%; top: 9vw; height: 31vw; overflow: hidden; }
+.p-main .ps-peek img { position: absolute; left: 50%; top: 0; height: 47vw; width: auto; max-width: none; transform: translateX(calc(var(--cx, 50%) * -1)); }
+.ps-basket .front { position: relative; }
+
+/* ---------- meet the pups: photos to swipe ---------- */
+.ps-meet { padding: 2.5rem 0; background: var(--pink); }
+.ps-meet .ps-words { padding-top: 0; padding-bottom: 0; }
+.ps-snaps {
+  display: flex; align-items: flex-start; gap: 1.25rem; padding: 2.25rem var(--gutter) 1rem; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); scrollbar-width: none; scroll-behavior: smooth;
+}
+.ps-snaps::-webkit-scrollbar { display: none; }
+.phone .snap { flex: none; width: min(78vw, 22rem); scroll-snap-align: start; }
+.phone .snap .print { padding: .6rem .6rem 2rem; background: #fff; }
+.phone .snap .print::before { content: none; }
+.phone .snap .print img { width: 100%; height: auto; filter: none; }
+.phone .snap .clip { width: 1.1rem; height: auto; top: -1.4rem; }
+.phone .snap h3 { margin: 1rem 0 0; font-size: 1.75rem; }
+.phone .snap h3 small { margin-top: .2rem; color: var(--rose); font-size: 1.0625rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.phone .snap p { margin-top: .5rem; font-size: 1.125rem; line-height: 1.45; text-indent: 0; }
+.phone .snap p b { color: var(--rose-deep); }
+.ps-turn { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: .25rem var(--gutter) 0; }
+.ps-turn span { min-width: 8.5rem; text-align: center; font-weight: 600; }
+.ps-turn button { flex: none; width: 3rem; height: 3rem; padding: .75rem; border-radius: 50%; background: var(--felt); position: relative; }
+.ps-turn button:disabled { opacity: .4; cursor: default; }
+.ps-turn svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- into the Pomverse: up through the clouds ---------- */
+.ps-up { background: linear-gradient(var(--pink), #ddd0ec 55%, #cdbbea); }
+.ps-up .ps-art { padding: 1.5rem 0 0; }
+.ps-balloon { width: 58vw; margin: 0 auto; }
+.ps-c1, .ps-c2 { position: absolute; }
+.ps-c1 { left: -14vw; top: 46%; width: 44vw; }
+.ps-c2 { right: -12vw; top: 24%; width: 38vw; }
+
+/* ---------- over the Pomverse ---------- */
+.ps-world { padding-top: 2.5rem; color: #fff; background: var(--night); }
+.ps-planet { position: relative; height: 62vw; margin: 0 -14vw; overflow: hidden; border-radius: 50% 50% 0 0 / 46% 46% 0 0; box-shadow: 0 0 0 .5rem rgba(255, 214, 231, .16); }
+.ps-planet i { position: absolute; left: 0; top: 0; bottom: 0; width: 388.4vw; background: url("img/world-strip.webp") 0 0 / 129.45vw 62vw repeat-x; }
+.ps-facts b { display: block; color: #fbe7b0; font-size: 2.25rem; font-weight: 500; line-height: 1.1; font-variation-settings: var(--display); }
+.ps .ps-facts p + p { margin-top: 1.4rem; }
+
+/* ---------- the felt TV ---------- */
+.ps-tv .ps-art { padding: 2rem var(--gutter) 0; text-align: center; }
+.ps-set { position: relative; margin-bottom: .5rem; }
+.ps-screen { position: absolute; left: 10%; top: 28.9%; width: 60%; height: 57.8%; overflow: hidden; border-radius: 9% / 11%; background: var(--night); }
+.p-main .ps-screen img { width: 100%; height: 100%; object-fit: cover; }
+.ps-set > svg { position: relative; }
+
+/* ---------- home at last ---------- */
+.ps-homecoming { background: linear-gradient(transparent 20%, #a8dbbe 60%); }
+.ps-homecoming .ps-art { height: 118vw; overflow: hidden; }
+.ps-homecoming .ps-art > svg { position: absolute; left: 0; bottom: 0; height: 74vw; }
+.ps-homecoming .ps-balloon { position: absolute; left: 6vw; top: 0; width: 34vw; }
+.ps-homecoming .ps-five { bottom: 8vw; }
+
+/* ---------- the last page ---------- */
+.ps-last { background: var(--paper) url("img/paper.webp"); background-size: 512px; }
+.phone .ps-last h3 { margin: 2.25rem 0 1rem; font-size: 1.75rem; font-weight: 500; line-height: 1.12; text-align: center; }
+.phone .ps-last .photo.wide { margin: 1.75rem 0 0 !important; }
+.phone .credits { flex-direction: column; gap: .75rem; max-width: none; }
+.phone .credits div { font-size: 1.125rem; }
+.phone .credits small { display: block; padding: 0; opacity: 1; color: var(--ink-soft); font-size: 1rem; }
+.phone .cta { flex-direction: column; align-items: stretch; gap: .75rem; margin-top: 2rem; }
+.phone .cta a { min-height: 3rem; padding: .8rem 1.25rem; box-sizing: border-box; font-size: 1.0625rem; font-weight: 600; line-height: 1.3; text-align: center; }
+
+/* ---------- movement, only while a picture is on screen ---------- */
+.can-move .ps-five img { opacity: 0; transform: translateY(12%); transition: opacity .3s, transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.can-move .was-seen .ps-five img { opacity: 1; transform: none; }
+.can-move .ps-five img:nth-child(2) { transition-delay: .12s; }
+.can-move .ps-five img:nth-child(3) { transition-delay: .24s; }
+.can-move .ps-five img:nth-child(4) { transition-delay: .36s; }
+.can-move .ps-five img:nth-child(5) { transition-delay: .48s; }
+.is-awake .ps-basket { animation: ps-sway 3.6s ease-in-out infinite alternate; }
+.is-awake .ps-basket:nth-child(even) { animation-duration: 4.4s; animation-direction: alternate-reverse; }
+.is-awake .ps-balloon { animation: ps-float 6s ease-in-out infinite alternate; }
+.is-awake .ps-c1 { animation: ps-drift 9s ease-in-out infinite alternate; }
+.is-awake .ps-c2 { animation: ps-drift 11s ease-in-out infinite alternate-reverse; }
+.can-move .ps-planet i { animation: ps-turn 40s linear infinite paused; }
+.can-move .ps-planet.is-awake i { animation-play-state: running; }
+@keyframes ps-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes ps-float { from { transform: translateY(1.5%); } to { transform: translateY(-1.5%); } }
+@keyframes ps-drift { from { transform: translateX(-6%); } to { transform: translateX(8%); } }
+@keyframes ps-turn { to { transform: translateX(-129.45vw); } }
+
+/* ---------- phone on its side, and small tablets ---------- */
+@media (min-width: 600px) {
+  .ps-front, .ps-last, .ps-words { max-width: 40rem; margin-left: auto; margin-right: auto; }
+  .ps-last { max-width: none; } .ps-last .news { max-width: 40rem; margin: 0 auto; }
+  .ps-rescued .ps-art, .ps-growing .ps-art, .ps-up .ps-art, .ps-tv .ps-art { width: 26rem; max-width: 100%; box-sizing: border-box; margin: 0 auto; }
+  .ps-rescued .ps-art { padding: 3.6rem 2.3rem 3.9rem; }
+  .p-main .ps-five img { height: 9.9rem; margin: 0 -.15rem; }
+  .ps-growing .ps-art { padding: 0 1rem; }
+  .ps-cloud { width: 21rem; margin-bottom: -3.4rem; }
+  .ps-baskets { gap: 0 .75rem; }
+  .ps-basket { width: 7rem; padding-top: 8.6rem; }
+  .ps-basket:nth-child(n + 4) { margin-top: -1.3rem; }
+  .ps-basket::before { top: -1.6rem; height: 6.2rem; }
+  .ps-basket:nth-child(n + 4)::before { top: -8.8rem; height: 13.5rem; }
+  .ps-peek { top: 2.3rem; height: 8.1rem; }
+  .p-main .ps-peek img { height: 12.2rem; }
+  .ps-balloon { width: 15rem; }
+  .ps-c1 { left: -4rem; width: 11.5rem; } .ps-c2 { right: -3rem; width: 10rem; }
+  .ps-planet { height: 18rem; }
+  .ps-planet i { width: 112.7rem; background-size: 37.58rem 18rem; }
+  .ps-homecoming .ps-art { height: 26rem; }
+  .ps-homecoming .ps-art > svg { height: 17rem; }
+  .ps-homecoming .ps-balloon { left: 12%; width: 9rem; }
+  .ps-homecoming .ps-five { bottom: 2rem; }
+  @keyframes ps-turn { to { transform: translateX(-37.58rem); } }
+}

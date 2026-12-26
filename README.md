@@ -27,6 +27,16 @@ Then open http://localhost:8000.
 - `assets/style.css`: all styling.
 - `intro.html`: the "Our story" page (linked from the dock). A scroll story of how the five pups were rescued, fostered, adopted and became Pom Tales. Its files are in `assets/intro/`: `intro.css` (styling), `intro.js` (the scroll choreography, built with GSAP, which is in `assets/vendor/`) and `art.js` (the felt and yarn drawings: hoop, balloon, clouds, TV, hills).
 
+## The phone version
+
+Phones (up to 768 px wide, or a phone on its side) get their own simpler pages, built from the same `assets/data.js`. Computers keep the card wall and the scroll story.
+
+- `assets/phone-check.js` decides which version a screen gets. It has to load before the other scripts.
+- `assets/phone.js` + `assets/phone.css`: home, episode and season pages, the top bar and the bottom menu with names.
+- `assets/intro/intro-phone.js` + `intro-phone.css`: Our story as a picture book. It uses the words and photos already in `intro.html`, so a change there shows on both.
+- **Filler stays hidden on phones.** An episode or season with `[PLACEHOLDER]` in its text is left out, and so is any link that is empty or `#`. Fill in the real words and it appears.
+- The five pups' lines on the phone home page are in `PUPS` at the top of `phone.js`. They are copied from the polaroids in `intro.html`, so change both.
+
 ## Updating the Our story page
 
 - **Pup art.** Each pup is one transparent image in `assets/intro/pups/`: `taz.webp`, `wookie.webp`, `skye.webp`, `ninja.webp` and `zivi.webp`. Replace a file with a new one of the same name and it changes everywhere on the page (the hoop, the crib mobile, the balloon basket, the hill at the end and the finale). Keep the background transparent and the pup standing, facing forward, cropped close at the feet. The page draws every picture at the same height, so cut all five from one lineup with the same space above the tallest ears and below the feet. That keeps the twins, Zivi and Wookie, about an inch shorter, as in the lineup.

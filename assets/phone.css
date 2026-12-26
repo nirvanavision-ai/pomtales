@@ -1,0 +1,203 @@
+/*
+  Phone version of every page. Only applies when phone-check.js has put the
+  class "phone" on <html>, so the desktop site is untouched.
+  Sizes are in rem so the page grows with the reader's own text size.
+*/
+@font-face {
+  font-family: "Fraunces";
+  src: url("intro/fonts/fraunces-latin-full-normal.woff2") format("woff2");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+.phone, .phone[data-theme] {
+  --felt: #fbf8f2;      /* card and bar */
+  --paper: #ece8e0;     /* page */
+  --ink: #2a2421;
+  --ink-soft: #5d544e;
+  --rose: #b23860;
+  --rose-deep: #96294e;
+  --night: #27224f;
+  --pink: #f6cdd6;
+  --mint: #a8dbbe;
+  --stitch: rgba(42, 36, 33, .38);
+  --gutter: 1.25rem;
+  --nav: 4.25rem;       /* room the bottom menu takes */
+  --display: "SOFT" 100, "WONK" 0, "opsz" 72;
+  color-scheme: light;
+  scroll-padding: 4.25rem 0 5rem;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+
+/* the desktop page steps aside */
+.phone .app > .hud, .phone .app > .stage, .phone .app > .dock, .phone .app > .curtain,
+.phone .page > .hud, .phone .page > #main, .phone .page > .page-back, .phone .page > .scroll-cue { display: none; }
+
+.phone body {
+  display: block; height: auto; min-height: 100vh; margin: 0; overflow: hidden auto; overscroll-behavior: auto; /* the desktop home page doesn't scroll, this one does */
+  background: var(--paper) url("intro/img/paper.webp"); background-size: 512px;
+  color: var(--ink); font: 400 1.0625rem/1.5 "Fraunces", "Iowan Old Style", Georgia, serif;
+  font-variation-settings: "SOFT" 60, "WONK" 0, "opsz" 14;
+  padding-bottom: calc(var(--nav) + env(safe-area-inset-bottom, 0px));
+}
+.phone :focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: .5rem; }
+
+/* ---------- shared pieces ---------- */
+.p-main h1, .p-main h2, .p-main h3 { margin: 0; font-weight: 500; line-height: 1.12; letter-spacing: -.01em; font-variation-settings: var(--display); text-wrap: balance; overflow-wrap: break-word; }
+.p-main h1 { font-size: 2.125rem; }
+.p-main h2 { font-size: 1.75rem; }
+.p-main h3 { font-size: 1.1875rem; }
+.p-main p { margin: .6rem 0 0; }
+.p-main img { display: block; max-width: 100%; height: auto; }
+.p-main .p-lead { font-size: 1.25rem; line-height: 1.35; }
+.p-main .p-role { margin-top: .25rem; color: var(--rose); font-weight: 600; }
+.p-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.p-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .6rem 1.35rem;
+  border-radius: 1.6rem; background: var(--rose); color: #fff; font-weight: 600; line-height: 1.2; text-align: center; text-decoration: none;
+  position: relative; -webkit-tap-highlight-color: transparent;
+}
+/* stitching just inside the edge of a felt piece */
+.p-btn::after, .p-tags li::after, .ps-turn button::after {
+  content: ""; position: absolute; left: 5px; right: 5px; top: 5px; bottom: 5px; border: 1.5px dashed rgba(255, 255, 255, .7); border-radius: inherit; pointer-events: none;
+}
+.p-btn.is-quiet::after, .p-tags li::after, .ps-turn button::after { border-color: var(--stitch); }
+.p-btn:active { background: var(--rose-deep); }
+.p-btn.is-quiet { background: var(--felt); color: var(--ink); }
+.p-btn.is-quiet:active { background: #f1eadc; }
+.phone .p-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 1.6rem; }
+
+/* ---------- top bar ---------- */
+.p-top {
+  position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  min-height: 3.5rem; padding: env(safe-area-inset-top, 0px) calc(var(--gutter) - .5rem) 0;
+  background: var(--felt); border-bottom: 1.5px dashed var(--stitch);
+}
+.p-top a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: 0 .5rem; color: var(--ink); font-weight: 600; text-decoration: none; }
+.p-home { font-size: 1.1875rem; font-variation-settings: var(--display); }
+.p-home img { display: block; width: 2.375rem; height: 2.375rem; border-radius: 50%; object-fit: cover; border: 2px solid #f4b9c6; }
+.p-back svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- bottom menu ---------- */
+.p-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: .25rem .25rem calc(.25rem + env(safe-area-inset-bottom, 0px)); background: var(--felt); border-top: 1.5px dashed var(--stitch);
+}
+.p-nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 3.5rem;
+  color: var(--ink-soft); text-decoration: none; text-align: center; border-radius: .9rem; -webkit-tap-highlight-color: transparent;
+  font-size: min(.875rem, 4.3vw, 18px); font-weight: 600; line-height: 1.15; white-space: nowrap;
+}
+.p-nav svg { width: 1.5rem; height: 1.5rem; max-width: 30px; max-height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.p-nav .fill { fill: currentColor; stroke: none; }
+.p-nav a[aria-current] { background: #f8dbe2; color: var(--rose-deep); }
+.p-nav a:active { background: #f8dbe2; }
+
+/* ---------- home: opening ---------- */
+.p-hero { background: #f9d9cb; }
+.p-main .p-hero > img { width: 100%; height: auto; aspect-ratio: 1.4; object-fit: cover; object-position: 0 50%; } /* keeps the logo and every pup in the picture */
+.p-hero-words { padding: 1.5rem var(--gutter) 2.25rem; background: linear-gradient(#f9d9cb, var(--pink)); }
+.p-hero-words .p-actions { margin-top: 1.25rem; }
+
+/* ---------- episodes ---------- */
+.p-episodes { padding: 2.25rem var(--gutter) 2.75rem; }
+.p-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: 1.5rem 1rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.p-card.is-big { grid-column: 1 / -1; }
+.p-card a { display: block; color: inherit; text-decoration: none; }
+.p-main .p-card img { width: 100%; aspect-ratio: 1.72; object-fit: cover; border-radius: 1rem; background: var(--pink); }
+.p-card a:active img { opacity: .85; }
+.p-card h3 { padding-top: .6rem; }
+.p-main .p-card.is-big h3 { font-size: 1.5rem; }
+.p-main .p-card p { margin-top: .2rem; }
+.p-card small { display: block; margin-top: .2rem; color: var(--ink-soft); font-size: .9375rem; }
+
+/* ---------- the pups on their hill ---------- */
+.p-pups { position: relative; padding: 2.5rem var(--gutter) 0; background: linear-gradient(#f6d9d2, #ddd0ec); }
+.p-line {
+  display: flex; align-items: flex-end; margin: 1.5rem calc(var(--gutter) * -1) 0; padding: 0 .5rem;
+  /* felt hills behind the row */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='100' viewBox='0 0 400 100' preserveAspectRatio='none'%3E%3Cpath d='M0 26C70 2 130 0 210 16S340 30 400 8V100H0z' fill='%23cdbbea'/%3E%3Cpath d='M0 62C90 38 170 44 240 56S350 62 400 50V100H0z' fill='%23a8dbbe'/%3E%3C/svg%3E") 0 100% / 100% 58% no-repeat;
+}
+.p-line button {
+  position: relative; flex: 1 1 0; min-width: 0; display: block; margin: 0; padding: 0 0 .35rem; border: 0; background: none; color: var(--ink); cursor: pointer;
+  font: inherit; font-size: min(1rem, 4.1vw); font-weight: 600; line-height: 1.2; text-align: center; -webkit-tap-highlight-color: transparent;
+}
+/* one height for all five pictures: they were cut from one lineup, so the twins stay an inch shorter */
+.p-main .p-line img { height: min(40vw, 13rem); width: auto; max-width: none; margin-left: 50%; transform: translateX(-50%); transform-origin: 50% 100%; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.p-line span { display: inline-block; margin-top: .5rem; padding: .15rem .45rem; border-radius: 1rem; }
+.p-line [aria-pressed="true"] span { background: var(--rose); color: #fff; }
+.p-line [aria-pressed="true"] { z-index: 1; }
+.p-line [aria-pressed="true"] img { transform: translateX(-50%) scale(1.12); }
+.p-hill { margin: 0 calc(var(--gutter) * -1); padding: .75rem var(--gutter) 2.5rem; background: var(--mint); }
+.p-pup {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0; padding: 1.1rem;
+  background: var(--felt); border-radius: 1.25rem; outline: 1.5px dashed var(--stitch); outline-offset: -.45rem;
+}
+.p-pup > div { flex: 1 1 8rem; }
+.p-main .p-pup img { flex: none; box-sizing: border-box; width: 7rem; padding: .35rem .35rem 1.1rem; background: #fff; box-shadow: 0 .3rem .7rem -.2rem rgba(60, 40, 30, .4); transform: rotate(-3deg); }
+.p-main .p-pup h3 { font-size: 1.75rem; }
+.p-pup > p { flex: 1 1 100%; padding: .35rem .25rem .25rem; }
+.p-pup strong { color: var(--rose); font-weight: 600; }
+
+/* ---------- our story teaser ---------- */
+.p-story { padding: 2.75rem var(--gutter) 3rem; }
+.p-main .p-story img { width: 100%; aspect-ratio: 1.35; object-fit: cover; object-position: 50% 45%; padding: .5rem .5rem 1.5rem; background: #fff; box-shadow: 0 .5rem 1.2rem -.4rem rgba(60, 40, 30, .45); transform: rotate(-1.2deg); }
+.p-story h2 { padding-top: 1.6rem; }
+.p-story .p-btn { margin-top: 1.25rem; }
+
+/* ---------- say hello, and the end of every page ---------- */
+.p-hello {
+  padding: 2.75rem var(--gutter) 1.75rem; color: #fff; background: var(--night);
+  background-image: radial-gradient(circle, #fbe7b0 1.5px, transparent 2px), radial-gradient(circle, rgba(255, 255, 255, .7) 1px, transparent 1.5px);
+  background-size: 7.5rem 2rem, 4.5rem 1.5rem; background-position: 1.5rem .1rem, 3rem .9rem; background-repeat: repeat-x; /* stars above the words */
+}
+.p-mail { display: inline-flex; align-items: center; min-height: 3rem; color: #fbe7b0; font-size: 1.1875rem; font-weight: 600; overflow-wrap: anywhere; text-underline-offset: .25em; }
+.p-links { display: flex; flex-wrap: wrap; gap: .75rem; margin: .75rem 0 0; padding: 0; list-style: none; }
+.p-links a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border: 1.5px dashed rgba(255, 255, 255, .7); border-radius: 1.4rem; color: #fff; text-decoration: none; }
+.p-foot { margin-top: 2rem; color: rgba(255, 255, 255, .78); font-size: .9375rem; }
+.phone .p-hello :focus-visible { outline-color: #fbe7b0; }
+
+/* ---------- episode page ---------- */
+.p-episode { padding: 1rem var(--gutter) 2.5rem; background: linear-gradient(#f6d9d2, #ddd0ec); }
+.p-episode h1 { padding-top: 1.1rem; }
+.p-episode h2 { padding-top: 1.6rem; }
+.p-main .p-episode h2 { font-size: 1.1875rem; }
+.p-player { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.1rem; background: var(--night); }
+.p-player button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.p-main .p-player img, .p-player iframe { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+/* in the corner, so it never sits on a pup's face */
+.p-play { position: absolute; left: .9rem; bottom: .9rem; width: 4.25rem; height: 4.25rem; border-radius: 50%; background: var(--rose); outline: 2px dashed rgba(255, 255, 255, .85); outline-offset: -7px; }
+.p-play svg { display: block; width: 100%; height: 100%; padding: 1.25rem; box-sizing: border-box; fill: #fff; }
+.p-tags { display: flex; flex-wrap: wrap; gap: .5rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+.p-tags li { position: relative; padding: .5rem 1.1rem; border-radius: 1.4rem; background: var(--felt); }
+
+/* ---------- nothing here yet, and page not found ---------- */
+.p-missing, .phone .notfound { display: block; min-height: 0; padding: 2rem var(--gutter) 3rem; text-align: center; }
+.p-main .p-missing img { height: 15rem; width: auto; margin: 0 auto 1.25rem; }
+.p-missing .p-btn { margin-top: 1.25rem; }
+.phone .notfound { padding-top: 5rem; }
+.phone .notfound h1 { font-size: 2.5rem; font-weight: 500; line-height: 1.1; letter-spacing: -.01em; font-variation-settings: var(--display); }
+.phone .notfound a { min-height: 1.5rem; border: 0; border-radius: 1.6rem; background: var(--rose); color: #fff; font-weight: 600; }
+
+/* ---------- phone on its side, and small tablets ---------- */
+@media (min-width: 600px) {
+  .phone { --gutter: max(2rem, env(safe-area-inset-left, 0px)); }
+  .p-hero { display: grid; grid-template-columns: 1fr 1fr; }
+  .p-main .p-hero > img { height: 100%; min-height: 18rem; }
+  .p-hero-words { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+  .p-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr)); }
+  .p-card.is-big a { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5rem; align-content: center; }
+  .p-main .p-card.is-big img { grid-row: 1 / span 4; }
+  .p-line { padding: 0 calc(50% - 17rem); } /* the hills stay as wide as the screen */
+  .p-pup { max-width: 34rem; margin-left: auto; margin-right: auto; }
+  .p-episode { max-width: none; }
+  .p-main .p-episode > * { max-width: 40rem; margin-left: auto; margin-right: auto; }
+  .p-story { max-width: 40rem; margin: 0 auto; }
+}
+@media (max-height: 520px) {
+  .phone { --nav: 3.25rem; scroll-padding: 3.5rem 0 4rem; }
+  .p-top { min-height: 2.875rem; position: static; }
+  .p-nav a { flex-direction: row; gap: .4rem; min-height: 2.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) { .phone { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { .p-main .p-line img { transition: none; } }

@@ -3,6 +3,7 @@
   and the Episode guide, Seasons and More views.
 */
 (function () {
+  if (window.POM_PHONE) return; // phones get phone.js instead
   var D = window.POM, A = window.PomArt;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
