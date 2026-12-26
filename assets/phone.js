@@ -37,9 +37,10 @@
     story: '<path d="M12 7c-2-1.6-4.7-2.2-8.5-2.2v12.7c3.8 0 6.5.6 8.5 2.2 2-1.6 4.7-2.2 8.5-2.2V4.8C16.7 4.8 14 5.4 12 7zM12 7v12.7"/>',
     hello: '<path d="M3 6h18v12.5H3z"/><path d="m3.5 6.8 8.5 6.7 8.5-6.7"/>'
   };
+  var HOME = page === "home" ? "" : "./"; // on the home page itself these only scroll
   var MENU = [
-    ["episodes", "Episodes", "./#episodes"], ["pups", "The pups", "./#pups"],
-    ["story", "Our story", "intro.html"], ["hello", "Say hello", "./#hello"]
+    ["episodes", "Episodes", HOME + "#episodes"], ["pups", "The pups", HOME + "#pups"],
+    ["story", "Our story", "intro.html"], ["hello", "Say hello", HOME + "#hello"]
   ];
   function addChrome(current, backTo) {
     var top = document.createElement("header");
